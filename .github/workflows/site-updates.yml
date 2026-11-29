@@ -148,10 +148,34 @@ jobs:
             background-color: lightgray;
             font-family: Arial, sans-serif;
             padding: 20px;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #222;
           }
 
           p {
             font-size: 16px;
+          }
+
+          h1 {
+            border-left: 6px solid darkblue;
+            padding-left: 12px;
+          }
+
+          h2 {
+            color: #333;
+            border-bottom: 2px solid #999999;
+            padding-bottom: 4px;
+          }
+
+          a {
+            color: darkblue;
+            font-weight: bold;
+          }
+
+          a:hover {
+            color: crimson;
           }
           EOF
           commit css-laboratory/lab1/style.css "Add stylesheet for lab 1"
@@ -195,11 +219,16 @@ jobs:
           cat > css-laboratory/lab2/style.css <<'EOF'
           body {
             font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
           }
 
           h1 {
             color: navy;
             text-transform: uppercase;
+            letter-spacing: 2px;
           }
 
           #page-title {
@@ -211,6 +240,14 @@ jobs:
             padding: 15px;
             margin: 10px;
             border: 2px solid #999999;
+            border-top: 6px solid navy;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+          }
+
+          .card:hover {
+            transform: translateY(-3px);
           }
 
           .card p {
@@ -220,6 +257,9 @@ jobs:
           .highlight {
             color: crimson;
             font-weight: bold;
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 6px;
           }
           EOF
           commit css-laboratory/lab2/style.css "Add CSS Lab 2 styles"
