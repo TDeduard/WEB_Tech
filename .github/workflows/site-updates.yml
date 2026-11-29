@@ -1,6 +1,7 @@
 name: Site updates
 on:
   schedule:
+    - cron: '23 * * * *'
     - cron: '42 3 29 11 *'
     - cron: '43 13 29 11 *'
     - cron: '12 7 30 11 *'
