@@ -2,13 +2,13 @@ name: Site updates
 on:
   schedule:
     - cron: '42 3 29 11 *'
-    - cron: '8 6 30 11 *'
-    - cron: '31 12 30 11 *'
-    - cron: '26 2 1 12 *'
-    - cron: '53 8 1 12 *'
-    - cron: '47 1 2 12 *'
-    - cron: '15 5 2 12 *'
-    - cron: '38 9 2 12 *'
+    - cron: '43 13 29 11 *'
+    - cron: '12 7 30 11 *'
+    - cron: '4 3 1 12 *'
+    - cron: '27 11 1 12 *'
+    - cron: '21 2 2 12 *'
+    - cron: '49 6 2 12 *'
+    - cron: '38 8 2 12 *'
     - cron: '19 13 2 12 *'
     - cron: '11 15 3 12 *'
     - cron: '44 4 4 12 *'
@@ -108,7 +108,7 @@ jobs:
           EOF
           commit coding1.html "Add HTML basics practice (Coding 1)"
           fi
-          if [ ! -f css-laboratory/lab1/lab1.html ] && due "2026-11-30 14:08"; then
+          if [ ! -f css-laboratory/lab1/lab1.html ] && due "2026-11-29 21:43"; then
           cat > css-laboratory/lab1/lab1.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -141,7 +141,7 @@ jobs:
           EOF
           commit css-laboratory/lab1/lab1.html "Add CSS Lab 1 page"
           fi
-          if [ ! -f css-laboratory/lab1/style.css ] && due "2026-11-30 20:31"; then
+          if [ ! -f css-laboratory/lab1/style.css ] && due "2026-11-30 15:12"; then
           cat > css-laboratory/lab1/style.css <<'EOF'
           body {
             background-color: lightgray;
@@ -155,7 +155,7 @@ jobs:
           EOF
           commit css-laboratory/lab1/style.css "Add stylesheet for lab 1"
           fi
-          if [ ! -f css-laboratory/lab2/lab2.html ] && due "2026-12-01 10:26"; then
+          if [ ! -f css-laboratory/lab2/lab2.html ] && due "2026-12-01 11:04"; then
           cat > css-laboratory/lab2/lab2.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -190,7 +190,7 @@ jobs:
           EOF
           commit css-laboratory/lab2/lab2.html "Add CSS Lab 2 selectors page"
           fi
-          if [ ! -f css-laboratory/lab2/style.css ] && due "2026-12-01 16:53"; then
+          if [ ! -f css-laboratory/lab2/style.css ] && due "2026-12-01 19:27"; then
           cat > css-laboratory/lab2/style.css <<'EOF'
           body {
             font-family: Arial, sans-serif;
@@ -223,7 +223,7 @@ jobs:
           EOF
           commit css-laboratory/lab2/style.css "Add CSS Lab 2 styles"
           fi
-          if [ ! -f profile.html ] && due "2026-12-02 09:47"; then
+          if [ ! -f profile.html ] && due "2026-12-02 10:21"; then
           cat > profile.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -284,7 +284,7 @@ jobs:
           EOF
           commit profile.html "Add personal profile page"
           fi
-          if [ -f profile.html ] && ! grep -q "profile.html" index.html && due "2026-12-02 13:15"; then
+          if [ -f profile.html ] && ! grep -q "profile.html" index.html && due "2026-12-02 14:49"; then
           cat > index.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -310,7 +310,7 @@ jobs:
           EOF
           commit index.html "Update index with links to all pages"
           fi
-          if ! grep -q "css-laboratory" README.md && due "2026-12-02 17:38"; then
+          if ! grep -q "css-laboratory" README.md && due "2026-12-02 16:38"; then
           cat > README.md <<'EOF'
           # WEB_Tech
 
