@@ -41,7 +41,7 @@ jobs:
           if [ -n "$NOW_OVERRIDE" ]; then NOW=$(date -d "$NOW_OVERRIDE +08:00" +%s); else NOW=$(date +%s); fi
           due() { [ "$NOW" -ge "$(date -d "$1 +08:00" +%s)" ]; }
           commit() { git add "$1"; git commit -m "$2"; }
-          mkdir -p css-laboratory/lab1 css-laboratory/lab2
+          mkdir -p css-laboratory/lab1 css-laboratory/lab2 css-laboratory/lab3 css-laboratory/lab4 css-laboratory/lab5 student-profile/images
           if [ ! -f coding1.html ] && due "2026-11-29 11:42"; then
           cat > coding1.html <<'EOF'
           <!DOCTYPE html>
@@ -264,68 +264,536 @@ jobs:
           EOF
           commit css-laboratory/lab2/style.css "Add CSS Lab 2 styles"
           fi
-          if [ ! -f profile.html ] && due "2026-12-02 10:21"; then
-          cat > profile.html <<'EOF'
+          if [ ! -f css-laboratory/lab3/lab3.html ] && due "2026-12-01 21:10"; then
+          cat > css-laboratory/lab3/lab3.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>My Profile</title>
-            <style>
-              * { box-sizing: border-box; }
-              body {
-                font-family: Arial, sans-serif;
-                margin: 0;
-                padding: 20px;
-                background-color: #f4f4f4;
-                color: #222;
-              }
-              h1 { text-align: center; }
-              .cards {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 16px;
-                justify-content: center;
-              }
-              .card {
-                background: white;
-                border: 1px solid #ccc;
-                border-radius: 8px;
-                padding: 16px;
-                width: 250px;
-              }
-              .card h2 { margin-top: 0; color: navy; }
-            </style>
+            <title>CSS Laboratory 3 - Text, Colors, and Backgrounds</title>
+            <link rel="stylesheet" href="style.css">
           </head>
           <body>
-            <h1>Eduardo Jr. Bembo</h1>
-            <p style="text-align:center;">Student from Baguio, Philippines</p>
-            <div class="cards">
-              <div class="card">
-                <h2>About Me</h2>
-                <p>I am a student learning web development with HTML and CSS.</p>
-              </div>
-              <div class="card">
-                <h2>Skills</h2>
-                <ul>
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>Git and GitHub</li>
-                </ul>
-              </div>
-              <div class="card">
-                <h2>Goals</h2>
-                <p>Build and publish my own responsive websites.</p>
-              </div>
+            <h1>Styling Text, Colors, and Backgrounds</h1>
+
+            <h2>Why Readability Matters</h2>
+            <p>Good typography makes a page easier to read. A comfortable font size, enough line spacing and strong contrast between text and background help visitors read longer without getting tired.</p>
+            <p>Color also sets the mood of a page. A small, consistent palette looks professional, while too many colors can make a page feel messy and hard to follow.</p>
+
+            <h2>Properties Used in This Lab</h2>
+            <p>This page uses a handful of simple properties to control how text, colors and backgrounds look.</p>
+            <ul>
+              <li>font-family and font-size set the typeface and its size.</li>
+              <li>color changes the text color.</li>
+              <li>background-color changes the page background.</li>
+              <li>line-height controls the spacing between lines.</li>
+            </ul>
+
+            <div class="more">
+              <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">Read more about CSS on MDN Web Docs</a>
             </div>
-            <p style="text-align:center;"><a href="index.html">Back to home</a></p>
           </body>
           </html>
           EOF
-          commit profile.html "Add personal profile page"
+          commit css-laboratory/lab3/lab3.html "Add CSS Lab 3 page"
           fi
-          if [ -f profile.html ] && ! grep -q "profile.html" index.html && due "2026-12-02 14:49"; then
+          if [ ! -f css-laboratory/lab3/style.css ] && due "2026-12-01 21:48"; then
+          cat > css-laboratory/lab3/style.css <<'EOF'
+          /* Color scheme: light blue-white background, near-black text, dark blue, dark green */
+          body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f8fb;
+            color: #2b2b2b;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 20px;
+          }
+
+          h1 {
+            font-size: 32px;
+            color: #0b3c6f;
+            text-align: center;
+          }
+
+          h2 {
+            font-size: 22px;
+            color: #1b5e20;
+          }
+
+          p {
+            font-size: 16px;
+            line-height: 1.6;
+          }
+
+          li {
+            line-height: 1.8;
+          }
+
+          a {
+            color: #145da0;
+            text-decoration: none;
+          }
+
+          a:hover {
+            text-decoration: underline;
+          }
+
+          .more {
+            margin-top: 24px;
+          }
+          EOF
+          commit css-laboratory/lab3/style.css "Add CSS Lab 3 styles"
+          fi
+          if [ ! -f css-laboratory/lab4/lab4.html ] && due "2026-12-02 09:34"; then
+          cat > css-laboratory/lab4/lab4.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>CSS Laboratory 4 - The Box Model</title>
+            <link rel="stylesheet" href="style.css">
+          </head>
+          <body>
+            <h1>The CSS Box Model</h1>
+
+            <div class="card">
+              <h2>Content</h2>
+              <p>The content area holds the text and images of an element.</p>
+            </div>
+            <div class="card">
+              <h2>Padding and Border</h2>
+              <p>Padding is the space inside the border, and the border wraps around the padding.</p>
+            </div>
+            <div class="card">
+              <h2>Margin</h2>
+              <p>Margin is the space outside the border that separates one element from another.</p>
+            </div>
+
+            <h2 class="reflection">Reflection</h2>
+            <p><strong>How does padding differ from margin?</strong><br>
+            Padding is the space between an element's content and its border, and it shows the element's background color. Margin is the empty space outside the border that pushes other elements away.</p>
+            <p><strong>Why use box-sizing: border-box?</strong><br>
+            With border-box, the width and height include the padding and border, so elements keep the size you set and layouts are easier to predict.</p>
+          </body>
+          </html>
+          EOF
+          commit css-laboratory/lab4/lab4.html "Add CSS Lab 4 box model page"
+          fi
+          if [ ! -f css-laboratory/lab4/style.css ] && due "2026-12-02 10:52"; then
+          cat > css-laboratory/lab4/style.css <<'EOF'
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+          }
+
+          h1 {
+            color: #0b3c6f;
+          }
+
+          .card {
+            display: inline-block;
+            vertical-align: top;
+            width: 280px;
+            padding: 20px;
+            margin: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            background-color: white;
+          }
+
+          .card h2 {
+            margin-top: 0;
+            color: #0b3c6f;
+          }
+
+          .reflection {
+            margin-top: 30px;
+          }
+
+          p {
+            line-height: 1.5;
+            max-width: 700px;
+          }
+          EOF
+          commit css-laboratory/lab4/style.css "Add CSS Lab 4 styles"
+          fi
+          if [ ! -f css-laboratory/lab5/lab5.html ] && due "2026-12-02 12:41"; then
+          cat > css-laboratory/lab5/lab5.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>CSS Laboratory 5 - Flexbox Layout</title>
+            <link rel="stylesheet" href="style.css">
+          </head>
+          <body>
+            <h1>Learn the Web</h1>
+
+            <div class="card-container">
+              <div class="card">
+                <h2>HTML</h2>
+                <p>HTML gives a web page its structure, with headings, paragraphs, lists, links and forms.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">Learn HTML</a>
+              </div>
+              <div class="card">
+                <h2>CSS</h2>
+                <p>CSS controls the look of a page, including colors, fonts, spacing and layout.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">Learn CSS</a>
+              </div>
+              <div class="card">
+                <h2>JavaScript</h2>
+                <p>JavaScript makes a page interactive by reacting to clicks, input and other events.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">Learn JavaScript</a>
+              </div>
+            </div>
+          </body>
+          </html>
+          EOF
+          commit css-laboratory/lab5/lab5.html "Add CSS Lab 5 flexbox page"
+          fi
+          if [ ! -f css-laboratory/lab5/style.css ] && due "2026-12-02 13:57"; then
+          cat > css-laboratory/lab5/style.css <<'EOF'
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+          }
+
+          h1 {
+            text-align: center;
+            color: #0b3c6f;
+          }
+
+          .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 20px;
+            flex-wrap: wrap;
+          }
+
+          .card {
+            flex: 1 1 220px;
+            max-width: 300px;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+          }
+
+          .card h2 {
+            margin-top: 0;
+            color: #0b3c6f;
+          }
+
+          .card a {
+            color: #145da0;
+            font-weight: bold;
+            text-decoration: none;
+          }
+
+          .card a:hover {
+            text-decoration: underline;
+          }
+          EOF
+          commit css-laboratory/lab5/style.css "Add CSS Lab 5 styles"
+          fi
+          if [ ! -f student-profile/index.html ] && due "2026-12-02 15:26"; then
+          cat > student-profile/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Eduardo Jr. Bembo - Student Profile</title>
+            <link rel="stylesheet" href="style.css">
+          </head>
+          <body>
+            <header id="home">
+              <h1>Eduardo Jr. Bembo</h1>
+              <p>Student learning web development with HTML, CSS and Git.</p>
+            </header>
+
+            <nav>
+              <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+
+            <main>
+              <section id="about">
+                <h2>About</h2>
+                <img class="profile-img" src="images/profile.jpg" alt="Profile picture of Eduardo Jr. Bembo">
+                <p>Hi, I am Eduardo Jr. Bembo, a student from the Philippines. I am learning how to build web pages with HTML and CSS, and how to share my work on GitHub.</p>
+              </section>
+
+              <section id="skills">
+                <h2>Skills</h2>
+                <ul class="skills-list">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>Emmet shortcuts</li>
+                  <li>Git and GitHub</li>
+                  <li>Responsive design</li>
+                  <li>VS Code</li>
+                </ul>
+              </section>
+
+              <section id="projects">
+                <h2>Projects</h2>
+                <div class="card-container">
+                  <div class="card">
+                    <h3>Web Evolution Timeline</h3>
+                    <p>A table that traces the history of the Web from ARPANET to the modern web.</p>
+                    <a href="../evolution.html">View project</a>
+                  </div>
+                  <div class="card">
+                    <h3>HTML Basics Practice</h3>
+                    <p>A practice page covering headings, lists, links, tables and forms.</p>
+                    <a href="../coding1.html">View project</a>
+                  </div>
+                  <div class="card">
+                    <h3>CSS Laboratories</h3>
+                    <p>Six laboratories on selectors, text, the box model and Flexbox.</p>
+                    <a href="../index.html">View project</a>
+                  </div>
+                </div>
+              </section>
+
+              <section id="contact">
+                <h2>Contact</h2>
+                <form action="#" method="post">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Your name">
+
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com">
+
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+
+                  <button type="submit">Send message</button>
+                </form>
+              </section>
+            </main>
+
+            <footer>
+              <p>Eduardo Jr. Bembo &copy; 2026</p>
+            </footer>
+          </body>
+          </html>
+          EOF
+          commit student-profile/index.html "Add student profile page"
+          fi
+          if [ ! -f student-profile/style.css ] && due "2026-12-02 16:18"; then
+          cat > student-profile/style.css <<'EOF'
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f3f6f9;
+            color: #1f2933;
+            line-height: 1.6;
+          }
+
+          header {
+            background-color: #0b3c6f;
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+          }
+
+          header h1 {
+            margin: 0 0 8px;
+          }
+
+          nav {
+            background-color: #082a4d;
+          }
+
+          nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 10px;
+          }
+
+          nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+          }
+
+          nav a:hover {
+            background-color: #2a9d8f;
+          }
+
+          main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px;
+          }
+
+          section {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+          }
+
+          section h2 {
+            margin-top: 0;
+            color: #0b3c6f;
+            border-bottom: 3px solid #2a9d8f;
+            padding-bottom: 6px;
+            display: inline-block;
+          }
+
+          .profile-img {
+            display: block;
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #2a9d8f;
+            margin-bottom: 16px;
+          }
+
+          .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+
+          .skills-list li {
+            background-color: #e6f4f1;
+            color: #0b3c6f;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+          }
+
+          .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+          }
+
+          .card {
+            flex: 1 1 220px;
+            max-width: 300px;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #d5dde5;
+            border-radius: 10px;
+          }
+
+          .card h3 {
+            margin-top: 0;
+            color: #0b3c6f;
+          }
+
+          .card a {
+            color: #2a9d8f;
+            font-weight: bold;
+            text-decoration: none;
+          }
+
+          .card a:hover {
+            text-decoration: underline;
+          }
+
+          form label {
+            display: block;
+            margin: 12px 0 4px;
+            font-weight: bold;
+          }
+
+          input,
+          textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b8c4ce;
+            border-radius: 6px;
+            font: inherit;
+          }
+
+          button {
+            margin-top: 14px;
+            background-color: #2a9d8f;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+          }
+
+          button:hover {
+            background-color: #21867a;
+          }
+
+          footer {
+            background-color: #082a4d;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px;
+          }
+
+          footer p {
+            margin: 0;
+          }
+
+          @media (max-width: 600px) {
+            .card-container {
+              flex-direction: column;
+            }
+
+            .card {
+              flex: 0 0 auto;
+              max-width: none;
+            }
+
+            nav ul {
+              flex-direction: column;
+              align-items: center;
+            }
+          }
+          EOF
+          commit student-profile/style.css "Add student profile styles"
+          fi
+          if [ ! -f student-profile/images/profile.jpg ] && due "2026-12-02 16:47"; then
+          convert -size 400x400 gradient:'#0b3c6f-#2a9d8f' -gravity center -fill white -pointsize 160 -annotate 0 'EB' student-profile/images/profile.jpg
+          commit student-profile/images/profile.jpg "Add profile image"
+          fi
+          if [ -f student-profile/style.css ] && ! grep -q "student-profile" index.html && due "2026-12-02 17:21"; then
           cat > index.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
@@ -344,14 +812,17 @@ jobs:
               <li><a href="coding1.html">HTML basics practice (Coding 1)</a></li>
               <li><a href="css-laboratory/lab1/lab1.html">CSS Laboratory 1: inline, internal and external CSS</a></li>
               <li><a href="css-laboratory/lab2/lab2.html">CSS Laboratory 2: selectors</a></li>
-              <li><a href="profile.html">Personal profile page</a></li>
+              <li><a href="css-laboratory/lab3/lab3.html">CSS Laboratory 3: text, colors and backgrounds</a></li>
+              <li><a href="css-laboratory/lab4/lab4.html">CSS Laboratory 4: the box model</a></li>
+              <li><a href="css-laboratory/lab5/lab5.html">CSS Laboratory 5: Flexbox layout</a></li>
+              <li><a href="student-profile/index.html">CSS Laboratory 6: student profile website</a></li>
             </ul>
           </body>
           </html>
           EOF
           commit index.html "Update index with links to all pages"
           fi
-          if ! grep -q "css-laboratory" README.md && due "2026-12-02 16:38"; then
+          if ! grep -q "student-profile" README.md && due "2026-12-02 17:44"; then
           cat > README.md <<'EOF'
           # WEB_Tech
 
@@ -364,14 +835,17 @@ jobs:
           - coding1.html - HTML basics practice
           - css-laboratory/lab1 - CSS Laboratory 1 (inline, internal, external CSS)
           - css-laboratory/lab2 - CSS Laboratory 2 (element, class and ID selectors)
-          - profile.html - personal profile page using flexbox
+          - css-laboratory/lab3 - CSS Laboratory 3 (text, colors and backgrounds)
+          - css-laboratory/lab4 - CSS Laboratory 4 (the box model)
+          - css-laboratory/lab5 - CSS Laboratory 5 (Flexbox layout)
+          - student-profile - CSS Laboratory 6 (student profile website with header, nav, sections, cards, form and footer)
           EOF
           commit README.md "Update README"
           fi
           if [ "$DRY_RUN" = "true" ]; then git log --stat --format="%h %an <%ae> %s"; else git push; fi
-          if due "2026-12-02 18:00"; then
+          if due "2026-12-02 19:00"; then
             MISSING=""
-            for f in index.html evolution.html coding1.html profile.html README.md css-laboratory/lab1/lab1.html css-laboratory/lab1/style.css css-laboratory/lab2/lab2.html css-laboratory/lab2/style.css; do
+            for f in index.html evolution.html coding1.html README.md css-laboratory/lab1/lab1.html css-laboratory/lab1/style.css css-laboratory/lab2/lab2.html css-laboratory/lab2/style.css css-laboratory/lab3/lab3.html css-laboratory/lab3/style.css css-laboratory/lab4/lab4.html css-laboratory/lab4/style.css css-laboratory/lab5/lab5.html css-laboratory/lab5/style.css student-profile/index.html student-profile/style.css student-profile/images/profile.jpg; do
               if [ ! -f "$f" ]; then echo "MISSING $f"; MISSING=1; fi
             done
             [ -z "$MISSING" ] || exit 1
