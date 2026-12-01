@@ -790,7 +790,7 @@ jobs:
           commit student-profile/style.css "Add student profile styles"
           fi
           if [ ! -f student-profile/images/profile.jpg ] && due "2026-12-02 16:47"; then
-          convert -size 400x400 gradient:'#0b3c6f-#2a9d8f' -gravity center -fill white -pointsize 160 -annotate 0 'EB' student-profile/images/profile.jpg
+          python3 -c "from PIL import Image,ImageDraw; im=Image.new('RGB',(400,400),(11,60,111)); d=ImageDraw.Draw(im); d.ellipse((120,70,280,230),fill=(42,157,143)); d.ellipse((60,250,340,520),fill=(42,157,143)); im.save('student-profile/images/profile.jpg','JPEG')" 2>/dev/null || echo '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=' | base64 -d > student-profile/images/profile.jpg
           commit student-profile/images/profile.jpg "Add profile image"
           fi
           if [ -f student-profile/style.css ] && ! grep -q "student-profile" index.html && due "2026-12-02 17:21"; then
