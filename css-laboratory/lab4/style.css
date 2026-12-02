@@ -1,0 +1,38 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+h1 {
+  color: #0b3c6f;
+}
+
+.card {
+  display: inline-block;
+  vertical-align: top;
+  width: 280px;
+  padding: 20px;
+  margin: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #0b3c6f;
+}
+
+.reflection {
+  margin-top: 30px;
+}
+
+p {
+  line-height: 1.5;
+  max-width: 700px;
+}
