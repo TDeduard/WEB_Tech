@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduardo Jr. Bembo - Student Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="home">
+    <h1>Eduardo Jr. Bembo</h1>
+    <p>Student learning web development with HTML, CSS and Git.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <img class="profile-img" src="images/profile.jpg" alt="Profile picture of Eduardo Jr. Bembo">
+      <p>Hi, I am Eduardo Jr. Bembo, a student from the Philippines. I am learning how to build web pages with HTML and CSS, and how to share my work on GitHub.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>Emmet shortcuts</li>
+        <li>Git and GitHub</li>
+        <li>Responsive design</li>
+        <li>VS Code</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Web Evolution Timeline</h3>
+          <p>A table that traces the history of the Web from ARPANET to the modern web.</p>
+          <a href="../evolution.html">View project</a>
+        </div>
+        <div class="card">
+          <h3>HTML Basics Practice</h3>
+          <p>A practice page covering headings, lists, links, tables and forms.</p>
+          <a href="../coding1.html">View project</a>
+        </div>
+        <div class="card">
+          <h3>CSS Laboratories</h3>
+          <p>Six laboratories on selectors, text, the box model and Flexbox.</p>
+          <a href="../index.html">View project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Eduardo Jr. Bembo &copy; 2026</p>
+  </footer>
+</body>
+</html>
